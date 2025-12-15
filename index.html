@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerics by IntelliHomes | Pure Air</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary: #1a237e; /* Royal Indigo */
+            --accent: #ff6d00; /* Marigold Saffron */
+            --bg-color: #fdfdfd;
+            --text-dark: #1f1f1f;
+            --text-light: #666;
+            --white: #ffffff;
+            --border-radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            font-weight: 500;
+        }
+
+        .nav-links li a:hover { color: var(--accent); transition: 0.3s; }
+
+        .btn-buy {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO CAROUSEL --- */
+        .hero-carousel {
+            position: relative;
+            height: 85vh;
+            width: 100%;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active { opacity: 1; }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: left;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: 10%; /* Align left like reference */
+            color: var(--text-dark);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .hero-btn {
+            padding: 15px 40px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Carousel Navigation Dots */
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active { background: var(--accent); }
+
+        /* --- SECTION: INTRO (Typography Heavy) --- */
+        .section-intro {
+            padding: 100px 10%;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .section-intro h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .section-intro p {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- SECTION: FEATURES GRID --- */
+        .section-features {
+            padding: 80px 5%;
+            background-color: #f4f6f8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 40px;
+            flex-grow: 1;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Special Large Text Card styling */
+        .card.text-card {
+            background-color: var(--primary);
+            color: white;
+            justify-content: center;
+            text-align: center;
+        }
+        .card.text-card h3 { color: white; }
+        .card.text-card p { color: rgba(255,255,255,0.8); }
+
+        /* --- SECTION: SENSOR / TECH --- */
+        .section-sensor {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 100px 5%;
+            background: var(--white);
+        }
+
+        .sensor-text {
+            flex: 1;
+            padding-right: 50px;
+            min-width: 300px;
+        }
+
+        .sensor-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .sensor-text p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .sensor-visual {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .sensor-circle {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .aqi-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .aqi-label {
+            position: absolute;
+            bottom: 110px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-intro h2 { font-size: 2rem; }
+            .section-intro p { font-size: 1.1rem; }
+            .nav-links { display: none; } /* Hide nav for mobile prototype */
+            header { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Numerics<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Air</a></li>
+            <li><a href="#">Filters</a></li>
+            <li><a href="#">Performance</a></li>
+            <li><a href="#">App</a></li>
+        </ul>
+        <a href="#" class="btn-buy">Pre-Order</a>
+    </header>
+
+    <section class="hero-carousel">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?q=80&w=2000&auto=format&fit=crop" alt="Living Room">
+            <div class="hero-content" style="background: rgba(255,255,255,0.85); padding: 40px; border-radius: 24px;">
+                <h1>The freshest drop<br>of the season.</h1>
+                <p>Designed for Indian homes. Engineered for heavy pollution.<br>Smart. Silent. Essential.</p>
+                <button class="hero-btn">Order Now</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2000&auto=format&fit=crop" alt="Clean Home">
+            <div class="hero-content" style="background: rgba(255,255,255,0.85); padding: 40px; border-radius: 24px;">
+                <h1>Breathe deeper.<br>Sleep better.</h1>
+                <p>Numerics detects invisible particles instantly.</p>
+                <button class="hero-btn">See Specs</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2000&auto=format&fit=crop" alt="Modern Interior">
+            <div class="hero-content" style="background: rgba(255,255,255,0.85); padding: 40px; border-radius: 24px;">
+                <h1>Intelligent Air<br>Control.</h1>
+                <p>Manage your home's ecosystem from your phone.</p>
+                <button class="hero-btn">Get the App</button>
+            </div>
+        </div>
+
+        <div class="carousel-dots">
+            <div class="dot active" onclick="setSlide(0)"></div>
+            <div class="dot" onclick="setSlide(1)"></div>
+            <div class="dot" onclick="setSlide(2)"></div>
+        </div>
+    </section>
+
+    <section class="section-intro">
+        <h2>Unmatched power-to-size performance.</h2>
+        <p>Most purifiers are bulky eyesores. Numerics delivers over <span class="highlight">60% more power per pound</span>, fits perfectly in compact Indian apartments, and blends seamlessly into your decor.</p>
+    </section>
+
+    <section class="section-features">
+        <div class="feature-grid">
+            <div class="card text-card">
+                <div class="card-content">
+                    <h3>Air-blivious?</h3>
+                    <p style="margin-top: 10px;">[adj] Lacking awareness of the air quality one is breathing.</p>
+                    <p style="margin-top: 20px; font-weight: 600;">Not anymore.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1585771724684-382054863d61?q=80&w=800&auto=format&fit=crop" class="card-img" alt="App Interface">
+                <div class="card-content">
+                    <h3>Real-time AQI Alerts</h3>
+                    <p>Numerics tips you off when smog, pollen, or kitchen fumes spike. It knows before you smell it.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1527011046414-4781f1f94f8c?q=80&w=800&auto=format&fit=crop" class="card-img" alt="Family playing">
+                <div class="card-content">
+                    <h3>Safeguards your family</h3>
+                    <p>From PM2.5 to VOCs, our HEPA-13 filters catch what other purifiers miss.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-sensor">
+        <div class="sensor-text">
+            <h2>Nothing is as essential as the air we breathe.</h2>
+            <p>Spoiler Alert: Most homes are just big boxes full of trapped dust and allergens.</p>
+            <p>Numerics calculates your <strong>Room Health Score</strong> instantly.</p>
+            <a href="#" class="btn-buy">Learn about Sensors</a>
+        </div>
+        <div class="sensor-visual">
+            <div class="sensor-circle">
+                <span class="aqi-display">12</span>
+                <span class="aqi-label">Current AQI</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Numerics by IntelliHomes</div>
+        <p>Designing the future of Indian living.</p>
+        <p class="copyright">&copy; 2025 IntelliHomes Solutions Pvt Ltd. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Remove active class from all
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            // Handle Index Bounds
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+
+            // Add active class to current
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function setSlide(index) {
+            showSlide(index);
+            // Reset timer on manual click (optional, simple logic)
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Auto Advance every 5 seconds
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
